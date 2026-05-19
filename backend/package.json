@@ -1,0 +1,28 @@
+{
+	"scripts": {
+		"start": "tsx src/index.ts",
+		"dev": "tsx watch src/index.ts",
+		"build": "tsc",
+		"start:prod": "node dist/index.js",
+		"debug": "tsx --inspect src/index.ts",
+		"debug-brk": "tsx --inspect-brk src/index.ts",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	},
+	"dependencies": {
+		"@aws-sdk/client-s3": "^3.1048.0",
+		"cors": "^2.8.6",
+		"dotenv": "^17.4.2",
+		"express": "^5.2.1",
+		"joi": "^18.2.1",
+		"mongoose": "^9.6.2"
+	},
+	"devDependencies": {
+		"@types/cors": "^2.8.19",
+		"@types/express": "^5.0.6",
+		"@types/node": "^25.9.0",
+		"prettier": "^3.8.3",
+		"tsx": "^4.22.2",
+		"typescript": "^6.0.3"
+	}
+}
