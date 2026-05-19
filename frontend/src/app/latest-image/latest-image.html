@@ -1,0 +1,42 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Latest downloaded image</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="load()" [disabled]="loading()">
+      @if (loading()) {
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="20"
+          class="d-inline-block me-2 align-middle"
+        />
+        <span>Loading…</span>
+      } @else {
+        <span>Show latest</span>
+      }
+    </button>
+  </mat-card-actions>
+
+  <div
+    class="d-flex align-items-center justify-content-center mx-auto mb-4 overflow-hidden"
+    style="
+      width: 240px;
+      height: 240px;
+      background: var(--mat-sys-surface-variant);
+      color: var(--mat-sys-on-surface-variant);
+    "
+  >
+    @if (fullUrl(); as src) {
+      <img [src]="src" alt="Latest image" class="w-100 h-100 object-fit-contain" />
+    } @else {
+      <mat-icon style="font-size: 96px; width: 96px; height: 96px;">image</mat-icon>
+    }
+  </div>
+
+  @if (error(); as e) {
+    <mat-card-content>
+      <p>{{ e }}</p>
+    </mat-card-content>
+  }
+</mat-card>
