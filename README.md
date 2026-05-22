@@ -2,6 +2,8 @@
 
 A small PoC where you pick an animal type and a quantity, the backend downloads that many images from a public API (cats, dogs, or bears), saves them to disk, and stores a record in MongoDB. There's a button to show the latest image that was downloaded.
 
+![Demo](demo.gif)
+
 ## Structure
 
 ```
@@ -26,6 +28,14 @@ A small PoC where you pick an animal type and a quantity, the backend downloads 
 You'll need Node 22+ and a MongoDB running on `localhost:27017` (or set `MONGO_URI`).
 
 **Backend**
+
+The backend won't start without a Mongo it can connect to — `mongoose.connect()` fails and the process exits. If you don't want to install Mongo locally, spin up just the Mongo service from the compose file:
+
+```sh
+docker compose up -d mongo
+```
+
+That gives you Mongo on `localhost:27017` and you can ignore the rest of the stack. Then:
 
 ```sh
 cd backend
