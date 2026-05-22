@@ -32,7 +32,7 @@ You'll need Node 22+ and a MongoDB running on `localhost:27017` (or set `MONGO_U
 The backend won't start without a Mongo it can connect to — `mongoose.connect()` fails and the process exits. If you don't want to install Mongo locally, spin up just the Mongo service from the compose file:
 
 ```sh
-docker compose up -d mongo
+docker compose up mongo
 ```
 
 That gives you Mongo on `localhost:27017` and you can ignore the rest of the stack. Then:
